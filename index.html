@@ -3,9 +3,58 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rejoice & Relief Health Pvt. Ltd.</title>
-  <meta name="description" content="Trusted medical coordination between Nepal and India.">
+  <title>Rejoice & Relief Health | Nepal–India Medical Coordination</title>
+  <meta name="description" content="Rejoice & Relief Health Pvt. Ltd. supports patients from Nepal with medical coordination in India, including doctor consultations, report guidance, hospital admission assistance and travel support.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Rejoice & Relief Health Pvt. Ltd.">
   <meta name="theme-color" content="#f5f3ed">
+
+  <!-- Replace this placeholder with the exact production Vercel URL before deployment. -->
+  <link rel="canonical" href="https://YOUR-PROJECT.vercel.app/">
+
+  <!-- Open Graph: social sharing previews -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Rejoice & Relief Health Pvt. Ltd.">
+  <meta property="og:title" content="Rejoice & Relief Health | Nepal–India Medical Coordination">
+  <meta property="og:description" content="Patient-focused medical coordination for Nepali patients seeking consultations and hospital assistance in India.">
+  <meta property="og:url" content="https://YOUR-PROJECT.vercel.app/">
+  <meta property="og:image" content="https://YOUR-PROJECT.vercel.app/assets/hero.png">
+  <meta property="og:image:alt" content="Rejoice & Relief Health Pvt. Ltd.">
+
+  <!-- X/Twitter sharing preview -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rejoice & Relief Health | Nepal–India Medical Coordination">
+  <meta name="twitter:description" content="Patient-focused medical coordination for Nepali patients seeking consultations and hospital assistance in India.">
+  <meta name="twitter:image" content="https://YOUR-PROJECT.vercel.app/assets/hero.png">
+
+  <!-- Structured data: organization and chairman. Keep facts consistent with visible page content. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://YOUR-PROJECT.vercel.app/#organization",
+        "name": "Rejoice & Relief Health Pvt. Ltd.",
+        "url": "https://YOUR-PROJECT.vercel.app/",
+        "logo": "https://YOUR-PROJECT.vercel.app/assets/logo.png",
+        "email": "rejoirenrelive2076@gmail.com",
+        "telephone": "+9779851403777",
+        "description": "Medical coordination between Nepal and India, including doctor consultation coordination, report guidance, hospital admission assistance and travel assistance."
+      },
+      {
+        "@type": "Person",
+        "@id": "https://YOUR-PROJECT.vercel.app/#krishna-raj-gaire",
+        "name": "Krishna Raj Gaire",
+        "jobTitle": "Chairman & Founder",
+        "worksFor": {
+          "@id": "https://YOUR-PROJECT.vercel.app/#organization"
+        }
+      }
+    ]
+  }
+  </script>
   <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="apple-touch-icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -84,6 +133,8 @@
       background: #153f37;
       color: #eaf3ef;
       font-size: 12px;
+      position: relative;
+      z-index: 35;
     }
     .topbar-inner {
       height: 38px;
@@ -111,15 +162,26 @@
       box-shadow: 0 0 0 5px rgba(102, 213, 168, 0.12);
     }
 
+    /* Moved backdrop-filter to ::before so fixed mobile menu inside nav isn't trapped */
     header {
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: rgba(245, 243, 237, 0.92);
-      backdrop-filter: blur(16px);
+      z-index: 50;
       border-bottom: 1px solid var(--line);
     }
+    header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(245, 243, 237, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      z-index: 0;
+      pointer-events: none;
+    }
     nav {
+      position: relative;
+      z-index: 1;
       height: 78px;
       display: flex;
       align-items: center;
@@ -197,7 +259,7 @@
     .language-button svg { width: 15px; }
     .language-menu {
       position: absolute;
-      z-index: 50;
+      z-index: 60;
       top: calc(100% + 10px);
       right: 0;
       width: 220px;
@@ -283,6 +345,7 @@
     .button svg,
     .nav-cta svg { width: 17px; }
     .menu-button { display: none; }
+    .mobile-menu-backdrop { display: none; }
 
     main,
     footer {
@@ -861,8 +924,9 @@
     #form-status { display: none; margin-top: 12px; font-size: 13px; }
 
     .testimonial-grid {
+      --testimonial-gap: 16px;
       display: flex;
-      gap: 16px;
+      gap: var(--testimonial-gap);
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
@@ -871,7 +935,7 @@
     }
     .testimonial-grid::-webkit-scrollbar { display: none; }
     .testimonial-card {
-      flex: 0 0 calc((100% - 16px) / 2);
+      flex: 0 0 calc((100% - 32px) / 3);
       min-height: 330px;
       overflow: hidden;
       border: 1px solid var(--line);
@@ -976,25 +1040,87 @@
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 980px) {
-      .nav-links { display: none; }
-      .nav-links.open {
-        position: absolute;
-        left: 24px;
-        right: 24px;
-        top: 68px;
-        display: grid;
-        gap: 0;
-        padding: 12px;
-        border: 1px solid var(--line);
-        border-radius: 16px;
+      body.menu-open { overflow: hidden; }
+      header { z-index: 50; }
+      .mobile-menu-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        display: block;
+        visibility: hidden;
+        opacity: 0;
+        background:
+          radial-gradient(circle at 78% 18%, rgba(32, 164, 127, 0.28), transparent 28%),
+          rgba(9, 43, 37, 0.58);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        transition: opacity 360ms ease, visibility 360ms ease;
+      }
+      body.menu-open .mobile-menu-backdrop {
+        visibility: visible;
+        opacity: 1;
+      }
+      .nav-links {
+        display: flex;
+        position: fixed;
+        z-index: 45;
+        left: 18px;
+        right: 18px;
+        top: 128px;
+        bottom: 18px;
+        overflow-y: auto;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 22px;
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(-18px) scale(0.94) rotateX(8deg);
+        transform-origin: top center;
+        border: 1px solid rgba(255, 255, 255, 0.42);
+        border-radius: 24px;
         background: rgba(255, 254, 250, 0.98);
-        box-shadow: var(--shadow);
+        box-shadow: 0 28px 80px rgba(7, 48, 40, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(22px) saturate(130%);
+        -webkit-backdrop-filter: blur(22px) saturate(130%);
+        perspective: 900px;
+        transition: opacity 300ms ease, transform 420ms cubic-bezier(0.16, 1, 0.3, 1), visibility 300ms ease;
+      }
+      .nav-links.open {
+        visibility: visible;
+        opacity: 1;
+        transform: translateY(0) scale(1) rotateX(0);
       }
       .nav-links.open a {
-        padding: 12px;
+        opacity: 0;
+        transform: translateX(-24px) rotateY(-10deg);
+        display: flex;
+        align-items: center;
+        min-height: 54px;
+        padding: 0 16px;
+        border: 1px solid rgba(23, 107, 91, 0.08);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.72);
+        color: #172522;
+        font-size: 17px;
+        animation: mobileMenuItem 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+      .nav-links.open a:nth-child(1) { animation-delay: 80ms; }
+      .nav-links.open a:nth-child(2) { animation-delay: 130ms; }
+      .nav-links.open a:nth-child(3) { animation-delay: 180ms; }
+      .nav-links.open a:nth-child(4) { animation-delay: 230ms; }
+      .nav-links.open a:nth-child(5) { animation-delay: 280ms; }
+      .nav-links.open a:nth-child(6) { animation-delay: 330ms; }
+      @keyframes mobileMenuItem {
+        to { opacity: 1; transform: translateX(0) rotateY(0); }
       }
       .nav-links.open .nav-cta {
-        margin-top: 8px;
+        margin-top: auto;
+        min-height: 58px;
+        justify-content: center;
+        border: 0;
+        border-radius: 999px;
+        background: var(--green);
         color: white;
       }
       .language-wrap { margin-left: auto; margin-right: 8px; }
@@ -1007,6 +1133,8 @@
         border: 1px solid var(--line);
         border-radius: 12px;
         background: transparent;
+        cursor: pointer;
+        color: var(--ink);
       }
       .hero-grid,
       .about-grid,
@@ -1032,6 +1160,7 @@
       .brand-name { font-size: 14px; }
       .nav-cta { display: none; }
       nav { height: 68px; }
+      .nav-links { top: 118px; }
       h1 { font-size: 44px; }
       .hero { min-height: auto; padding: 24px 0 32px; }
       .hero-actions { flex-direction: column; }
@@ -1050,6 +1179,7 @@
       .form-grid,
       .year-cards,
       .footer-grid { grid-template-columns: 1fr; }
+      .testimonial-grid { --testimonial-gap: 12px; }
       .testimonial-card { flex-basis: 86%; }
       .testimonial-heading { align-items: flex-start; }
       .testimonial-heading .carousel-controls { margin-top: 8px; margin-bottom: 20px; }
@@ -1138,6 +1268,7 @@
       <button class="menu-button" type="button" aria-label="Open menu"><i data-lucide="menu"></i></button>
     </nav>
   </header>
+  <div class="mobile-menu-backdrop" aria-hidden="true"></div>
 
   <main>
     <section class="hero" id="home">
@@ -1169,7 +1300,7 @@
     <section class="section" id="chairman">
       <div class="shell chairman-grid">
         <div class="founder-card reveal">
-          <img src="assets/pp.png" alt="Krishna Raj Gaire">
+          <img src="assets/pp.png" alt="Krishna Raj Gaire, Chairman and Founder of Rejoice & Relief Health Pvt. Ltd.">
           <div class="founder-caption">
             <small>Chairman & Founder</small>
             <h3>Krishna Raj Gaire</h3>
@@ -1178,7 +1309,7 @@
         </div>
         <div class="chairman-copy reveal">
           <span class="eyebrow" data-i18n="chairmanEyebrow">About our chairman</span>
-          <h2 data-i18n="chairmanName">Krishna Raj Gaire</h2>
+          <h2 id="krishna-raj-gaire" data-i18n="chairmanName">Krishna Raj Gaire</h2>
           <p>Krishna Raj Gaire was born in Tanahun District, Nepal on 2032/06/01 B.S.</p>
           <p>At the age of 14, he left his hometown and moved to Delhi, India, where he began working at a young age.</p>
           <p>He spent about nine years working in Delhi before moving forward with his journey. That experience of living and working far from home gives him a close understanding of what Nepalis face when they travel to India.</p>
@@ -1295,6 +1426,7 @@
           </div>
         </div>
         <div class="testimonial-grid">
+          <!-- To add a testimonial, duplicate one of these <article> cards below. -->
           <article class="testimonial-card reveal">
             <div class="testimonial-video">
               <video controls muted playsinline preload="metadata" poster="assets/pp.png">
@@ -1363,15 +1495,14 @@
         </div>
         <div class="form-card reveal">
           <h3>Patient assistance inquiry</h3>
-          <form id="patient-form" action="https://formsubmit.co/ajax/rejoirenrelive2076@gmail.com" method="POST">
-            <input type="hidden" name="_subject" value="New Patient Inquiry - Rejoice & Relief Health">
-            <input type="hidden" name="_template" value="table">
-            <input type="text" name="_honey" hidden>
+          <form id="patient-form">
             <div class="form-grid">
               <div class="field"><label for="full-name">Full name *</label><input id="full-name" name="Full Name" required placeholder="Patient or family member"></div>
               <div class="field"><label for="phone">Phone number *</label><input id="phone" name="Phone Number" required placeholder="98XXXXXXXX"></div>
               <div class="field"><label for="address">City / district *</label><input id="address" name="Address" required placeholder="Kathmandu"></div>
               <div class="field"><label for="age">Patient age *</label><input id="age" name="Age" type="number" min="1" max="120" required placeholder="Age"></div>
+              <div class="field"><label for="appointment-date">Preferred appointment date *</label><input id="appointment-date" name="Appointment Date" type="date" required></div>
+              <div class="field"><label for="email">Your email *</label><input id="email" name="Email" type="email" required placeholder="patient@example.com"></div>
               <div class="field full"><label for="concern">Medical concern *</label><textarea id="concern" name="Medical Concern" rows="4" required placeholder="Briefly describe the health issue"></textarea></div>
             </div>
             <div id="form-status"></div>
@@ -1423,7 +1554,7 @@
     function scrollTestimonials(direction) {
       if (!testimonialTrack) return;
       const card = testimonialTrack.querySelector(".testimonial-card");
-      const gap = 16;
+      const gap = Number.parseFloat(getComputedStyle(testimonialTrack).gap) || 16;
       const distance = card ? card.getBoundingClientRect().width + gap : 320;
       const atEnd = testimonialTrack.scrollLeft + testimonialTrack.clientWidth >= testimonialTrack.scrollWidth - 4;
       const atStart = testimonialTrack.scrollLeft <= 4;
@@ -1458,12 +1589,26 @@
 
     const menuButton = document.querySelector(".menu-button");
     const navLinks = document.querySelector(".nav-links");
+    const menuBackdrop = document.querySelector(".mobile-menu-backdrop");
+    function setMobileMenu(open) {
+      navLinks.classList.toggle("open", open);
+      document.body.classList.toggle("menu-open", open);
+      menuButton.setAttribute("aria-expanded", String(open));
+      menuButton.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      menuButton.innerHTML = open
+        ? '<i data-lucide="x"></i>'
+        : '<i data-lucide="menu"></i>';
+      lucide.createIcons();
+    }
     menuButton.addEventListener("click", () => {
-      navLinks.classList.toggle("open");
-      menuButton.setAttribute("aria-expanded", navLinks.classList.contains("open") ? "true" : "false");
+      setMobileMenu(!navLinks.classList.contains("open"));
+    });
+    menuBackdrop?.addEventListener("click", () => setMobileMenu(false));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") setMobileMenu(false);
     });
     navLinks.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => navLinks.classList.remove("open"));
+      link.addEventListener("click", () => setMobileMenu(false));
     });
 
     const languageWrap = document.querySelector(".language-wrap");
@@ -1650,29 +1795,68 @@
     }
 
     const form = document.getElementById("patient-form");
-    const status = document.getElementById("form-status");
-    const submit = document.getElementById("submit-btn");
-    form.addEventListener("submit", async (event) => {
+    const appointmentDateInput = form.elements["Appointment Date"];
+
+    function getNepalToday() {
+      const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Kathmandu",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).formatToParts(new Date());
+      const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+      return `${values.year}-${values.month}-${values.day}`;
+    }
+
+    appointmentDateInput.min = getNepalToday();
+
+    form.addEventListener("submit", function (event) {
       event.preventDefault();
-      submit.disabled = true;
-      submit.innerHTML = "Sending...";
-      status.style.display = "none";
-      try {
-        const response = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
-        if (!response.ok) throw new Error("Request failed");
-        status.style.display = "block";
-        status.style.color = "#176b5b";
-        status.textContent = "Thank you! Your inquiry has been sent.";
-        form.reset();
-      } catch (error) {
-        status.style.display = "block";
-        status.style.color = "#b42318";
-        status.textContent = "Could not send right now. Please call or WhatsApp us.";
-      } finally {
-        submit.disabled = false;
-        submit.innerHTML = 'Send inquiry <i data-lucide="arrow-up-right"></i>';
-        lucide.createIcons();
+
+      const name = form.elements["Full Name"].value.trim();
+      const phone = form.elements["Phone Number"].value.trim();
+      const address = form.elements["Address"].value.trim();
+      const age = form.elements["Age"].value.trim();
+      const appointmentDate = form.elements["Appointment Date"].value;
+      const email = form.elements["Email"].value.trim();
+      const concern = form.elements["Medical Concern"].value.trim();
+
+      if (appointmentDate < appointmentDateInput.min) {
+        appointmentDateInput.setCustomValidity("Please select today or a future appointment date.");
+        appointmentDateInput.reportValidity();
+        return;
       }
+      appointmentDateInput.setCustomValidity("");
+
+      const subject = `Appointment Inquiry - ${name} - ${appointmentDate}`;
+
+      const body = `
+NEW PATIENT APPOINTMENT INQUIRY
+
+PATIENT DETAILS
+------------------------------
+Full Name: ${name}
+Phone Number: ${phone}
+City / District: ${address}
+Patient Age: ${age}
+Appointment Date: ${appointmentDate}
+Email Address: ${email}
+
+MEDICAL CONCERN
+------------------------------
+${concern}
+
+------------------------------
+Rejoice & Relief Health Pvt. Ltd.
+Website Appointment Inquiry
+      `;
+
+      const mailtoLink =
+        "mailto:rejoirenrelive2076@gmail.com" +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+
+      window.location.href = mailtoLink;
     });
   </script>
 </body>
