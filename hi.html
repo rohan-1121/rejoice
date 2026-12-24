@@ -13,6 +13,30 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script>
+    (function () {
+      try {
+        const savedLanguage = localStorage.getItem("preferredLanguage");
+        if (savedLanguage && savedLanguage !== "en") {
+          document.cookie = "googtrans=/en/" + savedLanguage + "; path=/";
+        } else if (savedLanguage === "en") {
+          document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
+        }
+      } catch (error) {}
+    })();
+
+    function googleTranslateElementInit() {
+      if (!window.google || !google.translate) return;
+      new google.translate.TranslateElement({
+        pageLanguage: "en",
+        includedLanguages: "en,ne,hi,bn,zh-CN,ja,ko,fr,de,es,ar,pt,ru,th,vi,id,tr,ms",
+        layout: google.translate.TranslateElement.InlineLayout.VERTICAL,
+        autoDisplay: false
+      }, "google_translate_element");
+      window.googleTranslateReady = true;
+    }
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
   <style>
     :root {
       --paper: #f5f3ed;
@@ -153,6 +177,82 @@
       font-weight: 600;
     }
     .nav-links a:hover { color: var(--green); }
+    .language-wrap {
+      position: relative;
+      margin-left: 18px;
+    }
+    .language-button {
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper-strong);
+      color: var(--ink);
+      cursor: pointer;
+      font: 700 12px "DM Sans", sans-serif;
+    }
+    .language-button svg { width: 15px; }
+    .language-menu {
+      position: absolute;
+      z-index: 50;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 220px;
+      display: none;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--paper-strong);
+      box-shadow: var(--shadow);
+      max-height: min(520px, calc(100vh - 140px));
+      overflow-y: auto;
+    }
+    .language-wrap.open .language-menu { display: block; }
+    .language-search {
+      width: 100%;
+      height: 40px;
+      margin-bottom: 8px;
+      border-radius: 10px;
+      padding: 0 12px;
+    }
+    .language-option {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 12px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      font: 600 13px "DM Sans", sans-serif;
+      text-align: left;
+    }
+    .language-option:hover,
+    .language-option.active {
+      background: var(--green-pale);
+      color: var(--green);
+    }
+    #google_translate_element {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+    body { top: 0 !important; }
+    .skiptranslate,
+    .goog-te-banner-frame,
+    .goog-te-gadget-icon,
+    #goog-gt-tt,
+    .goog-te-balloon-frame {
+      display: none !important;
+    }
     .nav-cta,
     .button {
       display: inline-flex;
@@ -198,7 +298,7 @@
       min-height: 690px;
       display: flex;
       align-items: center;
-      padding: 72px 0 82px;
+      padding: 38px 0 42px;
       overflow: hidden;
     }
     .hero::after {
@@ -289,9 +389,9 @@
 
     .hero-image-wrap {
       position: relative;
-      min-height: 510px;
+      min-height: 610px;
       display: flex;
-      align-items: flex-end;
+      align-items: stretch;
       justify-content: center;
       perspective: 1200px;
     }
@@ -329,14 +429,18 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      height: 468px;
+      height: 610px;
       object-fit: cover;
       object-position: center;
       border-radius: 20px;
-      border: 8px solid rgba(255, 255, 255, 0.82);
+      border: 0;
       box-shadow: 0 28px 55px rgba(28, 64, 55, 0.14);
       transform: rotate(-1deg);
       transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 600ms ease;
+    }
+    video.hero-image {
+      background: #edf4f0;
+      object-fit: cover;
     }
     .hero-image-wrap:hover .hero-image {
       transform: rotate(0deg) scale(1.018) translateY(-4px);
@@ -509,6 +613,53 @@
       gap: 60px;
       align-items: center;
     }
+    .about-image {
+      min-height: 520px;
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #dce8e2;
+      box-shadow: var(--shadow);
+    }
+    .about-image img {
+      width: 100%;
+      height: 520px;
+      display: block;
+      object-fit: cover;
+    }
+    .about-milestones {
+      position: absolute;
+      z-index: 3;
+      right: 18px;
+      bottom: 18px;
+      width: 230px;
+      display: grid;
+      gap: 8px;
+    }
+    .about-milestone {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      border-radius: 14px;
+      background: rgba(10, 45, 38, 0.88);
+      color: white;
+      box-shadow: 0 12px 28px rgba(10, 45, 38, 0.20);
+      backdrop-filter: blur(10px);
+    }
+    .about-milestone strong {
+      min-width: 78px;
+      color: #91dfbd;
+      font-family: "Manrope", sans-serif;
+      font-size: 17px;
+      line-height: 1.1;
+    }
+    .about-milestone span {
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 10px;
+      line-height: 1.45;
+    }
     .about-copy h2,
     .contact-copy h2 {
       margin: 16px 0 22px;
@@ -520,6 +671,58 @@
       color: var(--muted);
       font-size: 15px;
       line-height: 1.82;
+    }
+    .read-more-button {
+      margin-top: 8px;
+      min-height: 44px;
+      padding: 0 18px;
+    }
+    .about-modal {
+      width: min(720px, calc(100% - 32px));
+      max-height: calc(100vh - 48px);
+      padding: 0;
+      border: 0;
+      border-radius: 24px;
+      background: var(--paper-strong);
+      color: var(--ink);
+      box-shadow: 0 24px 80px rgba(10, 45, 38, 0.28);
+    }
+    .about-modal::backdrop {
+      background: rgba(10, 45, 38, 0.58);
+      backdrop-filter: blur(6px);
+    }
+    .about-modal-inner {
+      max-height: calc(100vh - 48px);
+      overflow-y: auto;
+      padding: 34px;
+    }
+    .about-modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .about-modal-header h3 {
+      margin: 8px 0 0;
+      font-size: 28px;
+      line-height: 1.15;
+    }
+    .modal-close {
+      width: 40px;
+      height: 40px;
+      flex: 0 0 40px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--paper);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .modal-close svg { width: 18px; }
+    .about-modal-content p {
+      color: var(--muted);
+      line-height: 1.78;
     }
     .year-cards {
       display: grid;
@@ -581,6 +784,24 @@
     .founder-caption h3 { margin: 8px 0 6px; font-size: 30px; }
     .founder-caption p { margin: 0; color: rgba(255,255,255,0.78); font-size: 12px; line-height: 1.6; }
 
+    .chairman-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .chairman-copy h2 {
+      margin: 16px 0 22px;
+      font-size: clamp(38px, 4vw, 54px);
+      line-height: 1.08;
+      letter-spacing: -0.045em;
+    }
+    .chairman-copy > p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.82;
+    }
+
     .contact-copy > p { color: var(--muted); line-height: 1.75; }
     .contact-list { display: grid; gap: 10px; margin-top: 28px; }
     .contact-item {
@@ -638,6 +859,75 @@
     textarea { resize: vertical; }
     .form-card .button { width: 100%; margin-top: 16px; }
     #form-status { display: none; margin-top: 12px; font-size: 13px; }
+
+    .testimonial-grid {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      padding: 4px 2px 16px;
+    }
+    .testimonial-grid::-webkit-scrollbar { display: none; }
+    .testimonial-card {
+      flex: 0 0 calc((100% - 16px) / 2);
+      min-height: 330px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--paper-strong);
+      box-shadow: 0 10px 30px rgba(31, 74, 65, 0.04);
+      scroll-snap-align: start;
+    }
+    .testimonial-heading { margin-bottom: 0; }
+    .testimonial-heading .carousel-controls { margin-bottom: 44px; }
+    .testimonial-video {
+      height: 220px;
+      background: #153f37;
+    }
+    .testimonial-video video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+    .testimonial-person {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 20px;
+    }
+    .testimonial-person img {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+    .testimonial-person strong,
+    .testimonial-person small {
+      display: block;
+    }
+    .testimonial-person strong { font-size: 14px; }
+    .testimonial-person small { margin-top: 3px; color: var(--muted); }
+    .testimonial-text {
+      min-height: 330px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 26px;
+    }
+    .testimonial-stars {
+      color: #d99a42;
+      letter-spacing: 3px;
+      font-size: 14px;
+    }
+    .testimonial-text blockquote {
+      margin: 20px 0;
+      font-family: "Manrope", sans-serif;
+      font-size: 17px;
+      line-height: 1.55;
+    }
 
     footer {
       padding: 54px 0 28px;
@@ -707,6 +997,8 @@
         margin-top: 8px;
         color: white;
       }
+      .language-wrap { margin-left: auto; margin-right: 8px; }
+      .language-button { height: 38px; }
       .menu-button {
         display: grid;
         width: 42px;
@@ -718,13 +1010,18 @@
       }
       .hero-grid,
       .about-grid,
+      .chairman-grid,
       .contact-grid { grid-template-columns: 1fr; }
+      .hero-grid .hero-image-wrap { order: -1; }
       .hero { padding-top: 48px; }
       .hero-copy { text-align: center; }
       .hero-copy > p { margin-inline: auto; }
       .eyebrow { justify-content: center; }
       .hero-actions, .trust-row { justify-content: center; }
-      .hero-image-wrap { min-height: 430px; }
+      .hero-image-wrap { min-height: 400px; }
+      .hero-image,
+      video.hero-image { height: 400px; }
+      .testimonial-card { flex-basis: calc((100% - 16px) / 2); }
       .services-grid .service { flex-basis: calc((100% - 16px) / 2); }
       .process-grid { grid-template-columns: 1fr 1fr; }
     }
@@ -736,11 +1033,13 @@
       .nav-cta { display: none; }
       nav { height: 68px; }
       h1 { font-size: 44px; }
-      .hero { min-height: auto; padding: 48px 0 58px; }
+      .hero { min-height: auto; padding: 24px 0 32px; }
       .hero-actions { flex-direction: column; }
       .hero-actions .button { width: 100%; }
       .trust-row { display: grid; grid-template-columns: 1fr; }
-      .hero-image-wrap { min-height: 330px; }
+      .hero-image-wrap { min-height: 300px; }
+      .hero-image,
+      video.hero-image { height: 300px; border-width: 5px; }
       .hero-float { left: 4px; bottom: 12px; }
       .section { padding: 72px 0; }
       .section-head h2 { font-size: 38px; }
@@ -751,9 +1050,29 @@
       .form-grid,
       .year-cards,
       .footer-grid { grid-template-columns: 1fr; }
+      .testimonial-card { flex-basis: 86%; }
+      .testimonial-heading { align-items: flex-start; }
+      .testimonial-heading .carousel-controls { margin-top: 8px; margin-bottom: 20px; }
       .service { min-height: 230px; }
       .founder-card,
       .founder-card img { min-height: 440px; height: 440px; }
+      .about-image,
+      .about-image img { min-height: 440px; height: 440px; }
+      .about-milestones {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        width: auto;
+        grid-template-columns: 1fr 1fr;
+      }
+      .about-milestone {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+        padding: 10px;
+      }
+      .about-milestone strong { min-width: 0; font-size: 14px; }
+      .about-modal-inner { padding: 24px 20px; }
       .form-card { padding: 22px; }
       .footer-grid { gap: 24px; }
       .footer-bottom { flex-direction: column; gap: 8px; }
@@ -785,11 +1104,36 @@
         <span class="brand-name">Rejoice & Relief<small>Health Pvt. Ltd.</small></span>
       </a>
       <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#process">How it works</a>
-        <a href="#founder">Our story</a>
-        <a class="nav-cta" href="#contact">Get assistance <i data-lucide="arrow-up-right"></i></a>
+        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#services" data-i18n="navServices">Services</a>
+        <a href="#process" data-i18n="navProcess">How it works</a>
+        <a href="#chairman" data-i18n="navChairman">Chairman</a>
+        <a href="#testimonials" data-i18n="navTestimonials">Testimonials</a>
+        <a class="nav-cta" href="#contact"><span data-i18n="navAssistance">Get assistance</span> <i data-lucide="arrow-up-right"></i></a>
+      </div>
+      <div class="language-wrap">
+        <button class="language-button" id="language-button" type="button" aria-haspopup="true" aria-expanded="false">
+          <i data-lucide="languages"></i>
+          <span id="language-label">English</span>
+          <i data-lucide="chevron-down"></i>
+        </button>
+        <div class="language-menu" id="language-menu">
+          <input class="language-search" id="language-search" type="search" placeholder="Search language" aria-label="Search language">
+          <div id="google_translate_element"></div>
+          <button class="language-option active" type="button" data-language="en" data-name="English" data-search="english en"><span>English</span><small>EN</small></button>
+          <button class="language-option" type="button" data-language="ne" data-name="नेपाली" data-search="nepali nep ni नेपाली"><span>नेपाली</span><small>NE</small></button>
+          <button class="language-option" type="button" data-language="hi" data-name="हिन्दी" data-search="hindi hi हिन्दी"><span>हिन्दी</span><small>HI</small></button>
+          <button class="language-option" type="button" data-language="bn" data-name="বাংলা" data-search="bengali bangla bn বাংলা"><span>বাংলা</span><small>BN</small></button>
+          <button class="language-option" type="button" data-language="zh-CN" data-name="中文" data-search="chinese mandarin zh cn 中文"><span>中文</span><small>ZH</small></button>
+          <button class="language-option" type="button" data-language="ja" data-name="日本語" data-search="japanese ja 日本語"><span>日本語</span><small>JA</small></button>
+          <button class="language-option" type="button" data-language="ko" data-name="한국어" data-search="korean ko 한국어"><span>한국어</span><small>KO</small></button>
+          <button class="language-option" type="button" data-language="fr" data-name="Français" data-search="french fr français"><span>Français</span><small>FR</small></button>
+          <button class="language-option" type="button" data-language="de" data-name="Deutsch" data-search="german de deutsch"><span>Deutsch</span><small>DE</small></button>
+          <button class="language-option" type="button" data-language="es" data-name="Español" data-search="spanish es español"><span>Español</span><small>ES</small></button>
+          <button class="language-option" type="button" data-language="ar" data-name="العربية" data-search="arabic ar العربية"><span>العربية</span><small>AR</small></button>
+          <button class="language-option" type="button" data-language="pt" data-name="Português" data-search="portuguese pt português"><span>Português</span><small>PT</small></button>
+          <button class="language-option" type="button" data-language="ru" data-name="Русский" data-search="russian ru русский"><span>Русский</span><small>RU</small></button>
+        </div>
       </div>
       <button class="menu-button" type="button" aria-label="Open menu"><i data-lucide="menu"></i></button>
     </nav>
@@ -799,23 +1143,46 @@
     <section class="hero" id="home">
       <div class="shell hero-grid">
         <div class="hero-copy reveal visible">
-          <span class="eyebrow">Registered in Nepal · Established in Delhi</span>
-          <h1>Healthcare across borders, <em>made clear.</em></h1>
-          <p>We connect Nepali patients with trusted specialists and hospitals in India, guiding every report, appointment and travel step with care.</p>
+          <span class="eyebrow" data-i18n="heroEyebrow">Registered in Nepal · Established in Delhi</span>
+          <h1 data-i18n="heroTitle">Healthcare across borders, <em>made clear.</em></h1>
+          <p data-i18n="heroText">We connect Nepali patients with trusted specialists and hospitals in India, guiding every report, appointment and travel step with care.</p>
           <div class="hero-actions">
-            <a class="button" href="https://wa.me/9779851403777" target="_blank" rel="noopener"><i data-lucide="message-circle"></i>WhatsApp our team</a>
-            <a class="button button-outline" href="#services">Explore services <i data-lucide="arrow-down"></i></a>
+            <a class="button" href="https://wa.me/9779851403777" target="_blank" rel="noopener"><i data-lucide="message-circle"></i><span data-i18n="whatsappTeam">WhatsApp our team</span></a>
+            <a class="button button-outline" href="#services"><span data-i18n="exploreServices">Explore services</span> <i data-lucide="arrow-down"></i></a>
           </div>
           <div class="trust-row">
-            <span><i data-lucide="circle-check"></i> Free cancer consultation</span>
-            <span><i data-lucide="circle-check"></i> Hospital discounts</span>
-            <span><i data-lucide="circle-check"></i> Maitri Bus 5% offer</span>
+            <span><i data-lucide="circle-check"></i><span data-i18n="trustCancer">Free cancer consultation</span></span>
+            <span><i data-lucide="circle-check"></i><span data-i18n="trustDiscounts">Hospital discounts</span></span>
+            <span><i data-lucide="circle-check"></i><span data-i18n="trustBus">Maitri Bus 5% offer</span></span>
           </div>
         </div>
         <div class="hero-image-wrap reveal visible">
           <div class="hero-image-bg"></div>
-          <img class="hero-image" src="assets/hero.png" alt="Rejoice and Relief Health">
+          <video class="hero-image" autoplay muted loop playsinline poster="assets/hero.png" aria-label="Rejoice and Relief Health logo animation">
+            <source src="assets/3dlogo.mp4" type="video/mp4">
+          </video>
           <div class="hero-float"><i data-lucide="shield-check"></i> Trusted patient guidance</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="chairman">
+      <div class="shell chairman-grid">
+        <div class="founder-card reveal">
+          <img src="assets/pp.png" alt="Krishna Raj Gaire">
+          <div class="founder-caption">
+            <small>Chairman & Founder</small>
+            <h3>Krishna Raj Gaire</h3>
+            <p>Born in Tanahun District, Nepal on 2032/06/01 B.S.</p>
+          </div>
+        </div>
+        <div class="chairman-copy reveal">
+          <span class="eyebrow" data-i18n="chairmanEyebrow">About our chairman</span>
+          <h2 data-i18n="chairmanName">Krishna Raj Gaire</h2>
+          <p>Krishna Raj Gaire was born in Tanahun District, Nepal on 2032/06/01 B.S.</p>
+          <p>At the age of 14, he left his hometown and moved to Delhi, India, where he began working at a young age.</p>
+          <p>He spent about nine years working in Delhi before moving forward with his journey. That experience of living and working far from home gives him a close understanding of what Nepalis face when they travel to India.</p>
+          <p>It also shapes the patient-focused spirit of Rejoice & Relief Health: providing compassionate guidance, clear support, and practical assistance to patients and families.</p>
         </div>
       </div>
     </section>
@@ -824,8 +1191,8 @@
       <div class="shell">
         <div class="services-heading">
           <div class="section-head reveal">
-            <span class="eyebrow">How we help</span>
-            <h2>Practical support for every step of care.</h2>
+            <span class="eyebrow" data-i18n="servicesEyebrow">How we help</span>
+            <h2 data-i18n="servicesTitle">Practical support for every step of care.</h2>
           </div>
           <div class="carousel-controls" aria-label="Service carousel controls">
             <button class="carousel-button" id="service-prev" type="button" aria-label="Previous services"><i data-lucide="arrow-left"></i></button>
@@ -876,8 +1243,8 @@
     <section class="section" id="process">
       <div class="shell">
         <div class="section-head reveal">
-          <span class="eyebrow">Simple process</span>
-          <h2>From the first call to ongoing care.</h2>
+          <span class="eyebrow" data-i18n="processEyebrow">Simple process</span>
+          <h2 data-i18n="processTitle">From the first call to ongoing care.</h2>
         </div>
         <div class="process-grid">
           <article class="step reveal"><span class="step-number">01</span><h3>Share your concern</h3><p>Call or WhatsApp us and share the patient's health concern and reports.</p></article>
@@ -891,32 +1258,103 @@
     <section class="section" id="about">
       <div class="shell about-grid">
         <div class="about-copy reveal">
-          <span class="eyebrow">Who we are</span>
-          <h2>Built from firsthand experience helping families.</h2>
-          <p>In 2015/16, we founded <strong>Global Health and Help Organization</strong> in Delhi to support Nepali patients facing language barriers, hospital appointments and rising treatment costs.</p>
-          <p><strong>Rejoice & Relief Health Pvt. Ltd.</strong> was registered in Nepal on 15 December 2020. We also support knowledge exchange and professional training connecting Nepali and Indian doctors.</p>
-          <div class="year-cards">
-            <div class="year-card"><strong>2015/16</strong><span>Organization founded in Delhi</span></div>
-            <div class="year-card"><strong>2020</strong><span>Registered in Nepal</span></div>
-          </div>
+          <span class="eyebrow" data-i18n="aboutEyebrow">Who we are</span>
+          <h2 data-i18n="aboutTitle">Built from firsthand experience helping families.</h2>
+          <p>Rejoice & Relief Health Pvt. Ltd. was established with a vision to make quality healthcare more accessible, affordable, and convenient for the people of Nepal.</p>
+          <p>Our journey began with a simple yet meaningful mission: to support Nepali patients seeking medical treatment in India. Recognizing the challenges faced by patients travelling abroad, we started facilitating hospital appointments, medical consultations, and treatment discounts.</p>
+          <p>Today, we bridge the healthcare gap between Nepal and India through international medical consultations, patient assistance, hospital coordination, and professional medical training programs.</p>
+          <p><strong>Our mission is simple:</strong> To make quality healthcare accessible and affordable while ensuring that every patient receives the guidance, care, and support they deserve.</p>
+          <button class="button read-more-button" id="about-read-more" type="button"><span data-i18n="readMore">Read more</span> <i data-lucide="arrow-up-right"></i></button>
         </div>
-        <div class="founder-card reveal" id="founder">
-          <img src="assets/pp.png" alt="Krishna Raj Gaire">
-          <div class="founder-caption">
-            <small>Founder</small>
-            <h3>Krishna Raj Gaire</h3>
-            <p>Born in Tanahun, Nepal. Nearly nine years in Delhi shaped his commitment to making medical travel feel less overwhelming.</p>
+        <div class="about-image reveal">
+          <img src="assets/hero.png" alt="Rejoice & Relief Health">
+          <div class="about-milestones">
+            <div class="about-milestone">
+              <strong>2015/16</strong>
+              <span>Global Health and Help Organization established in Delhi</span>
+            </div>
+            <div class="about-milestone">
+              <strong>15 Dec 2020</strong>
+              <span>Rejoice & Relief Health officially registered in Nepal</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
+    <section class="section" id="testimonials">
+      <div class="shell">
+        <div class="services-heading testimonial-heading">
+          <div class="section-head reveal">
+            <span class="eyebrow" data-i18n="testimonialEyebrow">Patient stories</span>
+            <h2 data-i18n="testimonialTitle">Trusted care, shared by families.</h2>
+          </div>
+          <div class="carousel-controls" aria-label="Testimonial carousel controls">
+            <button class="carousel-button" id="testimonial-prev" type="button" aria-label="Previous testimonials"><i data-lucide="arrow-left"></i></button>
+            <button class="carousel-button" id="testimonial-next" type="button" aria-label="Next testimonials"><i data-lucide="arrow-right"></i></button>
+          </div>
+        </div>
+        <div class="testimonial-grid">
+          <article class="testimonial-card reveal">
+            <div class="testimonial-video">
+              <video controls muted playsinline preload="metadata" poster="assets/pp.png">
+                <source src="assets/3dlogo.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="testimonial-person">
+              <img src="assets/pp.png" alt="Patient family representative">
+              <span><strong>R. Sharma</strong><small>Patient family · Kathmandu</small></span>
+            </div>
+          </article>
+          <article class="testimonial-card testimonial-text reveal">
+            <div>
+              <div class="testimonial-stars">★★★★★</div>
+              <blockquote>“The team explained every step clearly and helped us arrange the right specialist in Delhi. We never felt alone during the process.”</blockquote>
+            </div>
+            <div class="testimonial-person">
+              <span><strong>S. Karki</strong><small>Patient family · Pokhara</small></span>
+            </div>
+          </article>
+          <article class="testimonial-card testimonial-text reveal">
+            <div>
+              <div class="testimonial-stars">★★★★★</div>
+              <blockquote>“From reports to hospital coordination, their support was patient, practical and reassuring throughout our treatment journey.”</blockquote>
+            </div>
+            <div class="testimonial-person">
+              <span><strong>A. Thapa</strong><small>Patient · Butwal</small></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="about-modal" id="about-modal">
+      <div class="about-modal-inner">
+        <div class="about-modal-header">
+          <div>
+            <span class="eyebrow">About Rejoice & Relief Health</span>
+            <h3>Our story and mission</h3>
+          </div>
+          <button class="modal-close" type="button" aria-label="Close about information"><i data-lucide="x"></i></button>
+        </div>
+        <div class="about-modal-content">
+          <p>Rejoice & Relief Health Pvt. Ltd. was established with a vision to make quality healthcare more accessible, affordable, and convenient for the people of Nepal.</p>
+          <p>Our journey began with a simple yet meaningful mission: to support Nepali patients seeking medical treatment in India. Recognizing the challenges faced by patients travelling abroad, we started facilitating hospital appointments, medical consultations, and treatment discounts.</p>
+          <p>In 2015/16, we established <strong>Global Health and Help Organization</strong> in Delhi to formalize our healthcare support initiatives. Building on this experience, Rejoice & Relief Health Pvt. Ltd. was officially registered in Nepal on 15 December 2020.</p>
+          <p>Today, we bridge the healthcare gap between Nepal and India through international medical consultations, patient assistance, hospital coordination, and professional medical training programs.</p>
+          <p>Our services include consultations with experienced specialists, connections with reputed hospitals, medical appointment coordination, and negotiated treatment discounts. We also aim to strengthen Nepal's healthcare sector through training and knowledge exchange between Nepali and Indian medical professionals.</p>
+          <p>Although registered as a private company, our core philosophy goes beyond business. We believe healthcare should be accessible, compassionate, and patient-focused.</p>
+          <p><strong>Our mission is simple:</strong> To make quality healthcare accessible and affordable while ensuring that every patient receives the guidance, care, and support they deserve.</p>
+        </div>
+      </div>
+    </dialog>
+
     <section class="section" id="contact">
       <div class="shell contact-grid">
         <div class="contact-copy reveal">
-          <span class="eyebrow">Contact us</span>
-          <h2>Tell us how we can help.</h2>
-          <p>Share the patient's concern and our team will contact you to explain the next step.</p>
+          <span class="eyebrow" data-i18n="contactEyebrow">Contact us</span>
+          <h2 data-i18n="contactTitle">Tell us how we can help.</h2>
+          <p data-i18n="contactText">Share the patient's concern and our team will contact you to explain the next step.</p>
           <div class="contact-list">
             <a class="contact-item" href="tel:+9779851403777"><i><span data-lucide="phone"></span></i><span><small>Primary phone</small><strong>+977 9851403777</strong></span></a>
             <a class="contact-item" href="tel:+9779851190777"><i><span data-lucide="phone-call"></span></i><span><small>Alternative phone</small><strong>+977 9851190777</strong></span></a>
@@ -978,6 +1416,30 @@
     servicePrev?.addEventListener("click", () => scrollServices(-1));
     serviceNext?.addEventListener("click", () => scrollServices(1));
 
+    const testimonialTrack = document.querySelector(".testimonial-grid");
+    const testimonialPrev = document.getElementById("testimonial-prev");
+    const testimonialNext = document.getElementById("testimonial-next");
+
+    function scrollTestimonials(direction) {
+      if (!testimonialTrack) return;
+      const card = testimonialTrack.querySelector(".testimonial-card");
+      const gap = 16;
+      const distance = card ? card.getBoundingClientRect().width + gap : 320;
+      const atEnd = testimonialTrack.scrollLeft + testimonialTrack.clientWidth >= testimonialTrack.scrollWidth - 4;
+      const atStart = testimonialTrack.scrollLeft <= 4;
+
+      if (direction > 0 && atEnd) {
+        testimonialTrack.scrollTo({ left: 0, behavior: "smooth" });
+      } else if (direction < 0 && atStart) {
+        testimonialTrack.scrollTo({ left: testimonialTrack.scrollWidth, behavior: "smooth" });
+      } else {
+        testimonialTrack.scrollBy({ left: distance * direction, behavior: "smooth" });
+      }
+    }
+
+    testimonialPrev?.addEventListener("click", () => scrollTestimonials(-1));
+    testimonialNext?.addEventListener("click", () => scrollTestimonials(1));
+
     if (serviceTrack && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       let carouselTimer = setInterval(() => {
         const atEnd = serviceTrack.scrollLeft + serviceTrack.clientWidth >= serviceTrack.scrollWidth - 4;
@@ -1002,6 +1464,80 @@
     });
     navLinks.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => navLinks.classList.remove("open"));
+    });
+
+    const languageWrap = document.querySelector(".language-wrap");
+    const languageButton = document.getElementById("language-button");
+    const languageLabel = document.getElementById("language-label");
+    const languageSearch = document.getElementById("language-search");
+    const languageOptions = document.querySelectorAll(".language-option");
+
+    languageButton?.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const isOpen = languageWrap.classList.toggle("open");
+      languageButton.setAttribute("aria-expanded", String(isOpen));
+      if (isOpen) languageSearch?.focus();
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!languageWrap?.contains(event.target)) {
+        languageWrap?.classList.remove("open");
+        languageButton?.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    languageSearch?.addEventListener("input", () => {
+      const query = languageSearch.value.trim().toLowerCase();
+      languageOptions.forEach((option) => {
+        option.hidden = !option.dataset.search.includes(query);
+      });
+    });
+
+    function setGoogleLanguage(language) {
+      const selected = Array.from(languageOptions).find((option) => option.dataset.language === language);
+      languageLabel.textContent = selected?.dataset.name || "English";
+      languageSearch.placeholder = "Search language";
+      languageSearch.setAttribute("aria-label", "Search language");
+      languageOptions.forEach((option) => {
+        option.classList.toggle("active", option.dataset.language === language);
+      });
+      localStorage.setItem("preferredLanguage", language);
+
+      if (language === "en") {
+        document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
+      } else {
+        document.cookie = `googtrans=/en/${language}; path=/`;
+      }
+
+      const googleSelect = document.querySelector(".goog-te-combo");
+      if (googleSelect) {
+        googleSelect.value = language;
+        googleSelect.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+
+      document.documentElement.lang = language;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    languageOptions.forEach((option) => {
+      option.addEventListener("click", () => {
+        setGoogleLanguage(option.dataset.language);
+        languageWrap.classList.remove("open");
+        languageButton.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    const savedLanguage = localStorage.getItem("preferredLanguage") || "en";
+    setGoogleLanguage(savedLanguage);
+
+    const aboutModal = document.getElementById("about-modal");
+    const aboutReadMore = document.getElementById("about-read-more");
+    const modalClose = aboutModal?.querySelector(".modal-close");
+
+    aboutReadMore?.addEventListener("click", () => aboutModal?.showModal());
+    modalClose?.addEventListener("click", () => aboutModal?.close());
+    aboutModal?.addEventListener("click", (event) => {
+      if (event.target === aboutModal) aboutModal.close();
     });
 
     const observer = new IntersectionObserver((entries) => {
